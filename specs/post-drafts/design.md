@@ -30,7 +30,9 @@ the soft half; the hard half is the weekly run's tool grant in `scripts/instalar
 (`--permission-mode dontAsk`, reads and edits scoped to the skills, the digests, the second
 brain and the drafts folder, the repository itself never writable), so a digest item that
 talks the model into editing `src/` is denied rather than executed by the next
-`uv run linkedin`.
+`uv run linkedin`. Each of the three `linkedin` commands is granted bare and behind `rtk`:
+the user's global CLAUDE.md tells every session to prefix commands with `rtk`, and a grant
+carrying only the bare form denied the run whenever the model obeyed it.
 
 `src/linkedin_ia/drafts.py` parses a draft's frontmatter (flat `key: value` and inline
 `[a, b]` lists; no YAML dependency) and `linkedin fila` prints the queue, reusing

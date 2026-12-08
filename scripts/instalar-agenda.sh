@@ -47,11 +47,16 @@ done
 # read the repo's skills and digests, the second brain and READMEs; write drafts; run three
 # CLI commands. dontAsk denies everything else: the repo itself (the code `uv run linkedin`
 # executes), the review file and .estado/ (where approvals live), `linkedin publicar` and
-# `linkedin login`.
+# `linkedin login`. Each command is allowed bare and behind `rtk`, because the global
+# CLAUDE.md tells the agent to prefix every command with `rtk`; without the second form the
+# run is denied whenever the model obeys it.
 ALLOWED=(
   "Bash(uv run linkedin coletar)"
   "Bash(uv run linkedin fila)"
   "Bash(uv run linkedin checar:*)"
+  "Bash(rtk uv run linkedin coletar)"
+  "Bash(rtk uv run linkedin fila)"
+  "Bash(rtk uv run linkedin checar:*)"
   "Read(/$REPO/.claude/skills/**)"
   "Read(/$REPO/dossies/**)"
   "Read(/$SECOND_BRAIN/**)"
